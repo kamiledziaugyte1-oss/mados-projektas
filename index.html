@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mados Pasaulis: Stilius ir Istorija</title>
+<title>Mados Pasaulis: Interaktyvus Projektas</title>
 <style>
-/* BENDRI PUSLAPIO NUSTATYMAI */
+/* PAGRINDINIAI NUSTATYMAI */
 body {
 font-family: 'Georgia', serif;
 background-color: #fcfcfc;
@@ -17,21 +17,70 @@ line-height: 1.8;
 
 .konteineris {
 max-width: 900px;
-margin: 0 auto;
+margin: 40px auto;
 padding: 50px;
 background-color: white;
 box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+border-radius: 8px;
 }
 
-/* ANTRAŠTĖS */
+/* INTERAKTYVI NAVIGACIJA */
+.nav-meniu {
+display: flex;
+justify-content: center;
+gap: 20px;
+margin-bottom: 40px;
+padding-bottom: 25px;
+border-bottom: 2px solid #f9f4f5;
+}
+
+.nav-button {
+padding: 12px 28px;
+border: 2px solid #b5838d;
+background: none;
+color: #b5838d;
+font-weight: bold;
+cursor: pointer;
+text-transform: uppercase;
+letter-spacing: 2px;
+transition: all 0.3s ease;
+border-radius: 50px;
+font-size: 0.9em;
+}
+
+.nav-button.active {
+background-color: #b5838d;
+color: white;
+box-shadow: 0 4px 10px rgba(181, 131, 141, 0.3);
+}
+
+.nav-button:hover {
+background-color: #fdf2f2;
+transform: translateY(-2px);
+}
+
+/* PUSLAPIŲ VALDYMAS */
+.puslapis {
+display: none;
+animation: fadeIn 0.6s ease-in-out;
+}
+
+.puslapis.active {
+display: block;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* TEKSTO STILIUS */
 h1 {
 font-family: 'Palatino', serif;
 color: #b5838d;
 text-align: center;
-border-bottom: 2px solid #e29578;
-padding-bottom: 20px;
 text-transform: uppercase;
-letter-spacing: 5px;
+letter-spacing: 6px;
 font-size: 2.8em;
 margin-bottom: 10px;
 }
@@ -40,121 +89,76 @@ h2 {
 color: #e29578;
 border-left: 6px solid #b5838d;
 padding-left: 15px;
-margin-top: 50px;
-font-size: 1.8em;
+margin-top: 45px;
 text-transform: uppercase;
-letter-spacing: 1px;
-}
-
-h3 {
-color: #444;
-margin-top: 10px;
-font-size: 1.3em;
-}
-
-/* TEKSTO BLOKAI */
-.citata {
-text-align: center;
-font-style: italic;
-font-size: 1.2em;
-color: #666;
-margin: 30px 0;
-padding: 20px;
-border-top: 1px solid #eee;
-border-bottom: 1px solid #eee;
+font-size: 1.5em;
 }
 
 .sekcija-box {
 background-color: #f9f4f5;
-padding: 25px;
-margin-bottom: 25px;
-border-radius: 10px;
-border-right: 5px solid #b5838d;
-}
-
-.info-kortele {
-border-left: 3px solid #333;
-padding-left: 20px;
-margin: 20px 0;
-}
-
-.ateities-blokas {
-background: linear-gradient(135deg, #fdf2f2 0%, #ffffff 100%);
 padding: 30px;
-border-radius: 20px;
-border: 1px solid #e29578;
-margin: 30px 0;
+margin-bottom: 25px;
+border-radius: 12px;
+border-right: 4px solid #b5838d;
 }
 
-/* SĄRAŠAI IR FAKTAI */
 .faktas {
-background-color: #fff5f5;
-border: 1px dashed #b5838d;
+background-color: #fffaf0;
+border: 1px dashed #e29578;
 padding: 25px;
-margin: 30px 0;
+margin: 40px 0;
 font-style: italic;
+text-align: center;
 }
 
-.faktas::before {
-content: "💡 AR ŽINOJAI?";
-display: block;
-font-weight: bold;
-font-style: normal;
-color: #b5838d;
-margin-bottom: 10px;
-letter-spacing: 1px;
-}
-
-.fancy-list {
-list-style: none;
-padding: 0;
-}
-
-.fancy-list li {
-padding: 12px 0;
-border-bottom: 1px solid #f0f0f0;
-display: flex;
-align-items: center;
-}
-
-.fancy-list li::before {
-content: "✦";
-color: #b5838d;
-margin-right: 15px;
-font-size: 1.2em;
-}
-
-/* VAIZDAI IR NUORODOS */
 img {
 display: block;
 margin: 40px auto;
 max-width: 100%;
-height: auto;
-border-radius: 12px;
-box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+border-radius: 15px;
+box-shadow: 0 12px 25px rgba(0,0,0,0.1);
 }
 
+/* SPALVŲ RATAS */
+.spalvu-ratas {
+display: flex;
+justify-content: space-around;
+margin: 30px 0;
+}
+
+.spalva-item { text-align: center; }
+
+.apskritimas {
+width: 70px;
+height: 70px;
+border-radius: 50%;
+margin: 0 auto 10px;
+border: 3px solid white;
+box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* FOOTER IR NUORODOS */
 .footer {
 text-align: center;
 margin-top: 60px;
 padding-top: 30px;
 border-top: 1px solid #eee;
+color: #888;
 }
 
-a {
+.vogue-link {
+display: inline-block;
+margin-bottom: 20px;
 color: #b5838d;
 text-decoration: none;
 font-weight: bold;
+font-size: 1.1em;
 transition: 0.3s;
 }
 
-a:hover {
+.vogue-link:hover {
 color: #e29578;
 letter-spacing: 1px;
-}
-
-strong {
-color: #b5838d;
 }
 </style>
 </head>
@@ -162,74 +166,113 @@ color: #b5838d;
 
 <div class="konteineris">
 
+<div class="nav-meniu">
+<button class="nav-button active" onclick="keistiPuslapi(event, 'pradzia')">Mados Istorija</button>
+<button class="nav-button" onclick="keistiPuslapi(event, 'stilius')">Stiliaus Gidas</button>
+</div>
+
+<div id="pradzia" class="puslapis active">
 <h1>Mados Pasaulis</h1>
-
-<div class="citata">
+<p style="text-align: center; font-style: italic; color: #777; margin-bottom: 40px;">
 „Mada nėra tik tai, ką matome ant podiumo. Tai būdas pasakyti, kas tu esi, neištariant nė žodžio.“
-</div>
+</p>
 
 <section>
-<h2>Kas iš tikrųjų yra mada?</h2>
-<p>Daugeliui mada asocijuojasi tik su naujais drabužiais, tačiau tai yra kur kas giliau. Tai socialinis reiškinys, atspindintis mūsų vertybes, ekonomiką ir net istoriją. Kiekvienas ryto pasirinkimas – ką apsirengti – yra tavo asmeninė žinutė pasauliui.</p>
-</section>
-
-<section>
-<h2>Mados ikonų palikimas</h2>
+<h2>Mados Gigantai</h2>
 <div class="sekcija-box">
-<h3>Chanel revoliucija</h3>
-<p><strong>Coco Chanel</strong> išlaisvino moteris iš korsetų ir įrodė, kad paprastumas yra aukščiausia elegancijos forma. Jos sukurta „maža juoda suknelė“ iki šiol laikoma būtiniausiu drabužiu kiekvienos moters spintoje.</p>
+<h3>Coco Chanel</h3>
+<p>Ji sukūrė revoliuciją mados pasaulyje – išlaisvino moteris iš korsetų ir įrodė, kad paprastumas yra didžiausia prabanga. Jos dėka šiandien kiekviena moteris turi „mažą juodą suknelę“.</p>
 </div>
-
 <div class="sekcija-box">
-<h3>Dior prabanga</h3>
-<p><strong>Christian Dior</strong> po Antrojo pasaulinio karo sugrąžino moteriškumą. Jo „New Look“ stilius su pabrėžtu liemeniu tapo prabangos ir vilties simboliu.</p>
+<h3>Christian Dior</h3>
+<p>Po karo Christian Dior sugrąžino moteriškumą su „New Look“ stiliumi. Jo kūryba tapo vilties ir elegancijos simboliu visam pasauliui.</p>
 </div>
 </section>
 
-<img src="mada.jpg" alt="Mados tendencijos ir stilius">
+<img src="mada.jpg" alt="Mados tendencijos">
 
 <section>
-<h2>Mados ratai: Kodėl viskas sugrįžta?</h2>
-<p>Mada sukasi ciklais. Tai, ką dėvėjo jūsų tėvai prieš 20 ar 30 metų, šiandien vėl yra „top“ viršūnėse:</p>
-<div class="info-kortele">
-<p><strong>90-ieji:</strong> Sugrįžę platūs džinsai ir „oversized“ marškinėliai šiandien dominuoja gatvės stiliuje.</p>
-<p><strong>Y2K era:</strong> 2000-ųjų blizgučiai, ryškios spalvos ir futuristiniai elementai vėl užkariauja socialinius tinklus.</p>
-</div>
+<h2>Mados Cikliškumas</h2>
+<p>Ar pastebėjote, kad tėvų jaunystės drabužiai vėl populiarūs? Mada sukasi <strong>20 metų ciklu</strong>. Šiandienos „Streetwear“ kultūra yra tiesioginis 90-ųjų ir 2000-ųjų (Y2K) stiliaus atspindys.</p>
 </section>
 
-<section>
-<h2>Užkulisiai: Sunkus modelių darbas</h2>
-<p>Mada ant podiumo atrodo lengva, bet užkulisiuose vyksta tikra kova:</p>
-<ul class="fancy-list">
-<li><strong>Disciplina:</strong> Pasiruošimas 15 minučių šou trunka visą dieną, o persirengti modeliai turi vos 40 sekundžių.</li>
-<li><strong>Ištvermė:</strong> Fotosesijos dažnai vyksta priešingais sezonais – žiemą fotografuojamos vasaros kolekcijos ir atvirkščiai.</li>
-<li><strong>Fizinis krūvis:</strong> Vaikščiojimas su 20 cm aukštakulniais reikalauja ne tik drąsos, bet ir didelio fizinio pasirengimo.</li>
-</ul>
-</section>
-
-<section>
-<h2>Ateities mada ir tvarumas</h2>
-<div class="ateities-blokas">
-<h3>Skaitmeninė mada</h3>
-<p>Jau dabar egzistuoja drabužiai, kurių negalima paliesti – jie sukurti tik virtualiam pasauliui ir socialinių tinklų nuotraukoms.</p>
-<h3>Tvarus pasirinkimas</h3>
-<p>Šiandien madinga nebe pirkti daug ir pigiai (Fast Fashion), o rinktis <strong>lėtąją madą</strong> – vintažinius drabužius, kokybiškus audinius ir atsakingą vartojimą.</p>
-</div>
-</section>
-
-<section>
-<h2>Keisčiausi mados faktai</h2>
 <div class="faktas">
-Ar žinojai, kad XVIII a. perukai būdavo tokie milžiniški, kad juose kartais apsigyvendavo pelės? O moterų drabužių sagos yra kairėje pusėje tik todėl, kad senovėje jas rengdavo tarnaitės, kurioms taip buvo patogiau!
+💡 <strong>AR ŽINOJAI?</strong> Pirmieji aukštakulniai buvo sukurti ne moterims, o vyrams – juos dėvėdavo persų kariai, kad geriau laikytųsi balne jodami žirgais!
+</div>
+</div>
+
+<div id="stilius" class="puslapis">
+<h1>Stiliaus Gidas</h1>
+
+<section>
+<h2>Kapsulinė Spinta</h2>
+<p>Tai šiuolaikiškas požiūris į madą – turėti mažiau, bet kokybiškesnių drabužių, kurie visi dera tarpusavyje. Pagrindiniai elementai:</p>
+<div class="sekcija-box">
+<ul style="list-style-type: '✦ '; padding-left: 20px;">
+<li><strong>Balti marškinėliai:</strong> Universalus pagrindas bet kuriam deriniui.</li>
+<li><strong>Klasikinis švarkas:</strong> Suteikia rimtumo net prie paprastų džinsų.</li>
+<li><strong>Maža juoda suknelė:</strong> Išgelbės bet kokioje šventėje.</li>
+<li><strong>Balti sportbačiai:</strong> Stiliaus ir patogumo derinys.</li>
+</ul>
 </div>
 </section>
+
+<section>
+<h2>Spalvų Psichologija</h2>
+<p>Spalvos, kurias dėvime, tiesiogiai veikia mūsų nuotaiką:</p>
+<div class="spalvu-ratas">
+<div class="spalva-item">
+<div class="apskritimas" style="background-color: #ff4d4d;"></div>
+<p><strong>Raudona</strong><br>Galia</p>
+</div>
+<div class="spalva-item">
+<div class="apskritimas" style="background-color: #4da6ff;"></div>
+<p><strong>Mėlyna</strong><br>Ramybė</p>
+</div>
+<div class="spalva-item">
+<div class="apskritimas" style="background-color: #ffd11a;"></div>
+<p><strong>Geltona</strong><br>Džiaugsmas</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>3 Auksinės Taisyklės</h2>
+<p>1. <strong>Trijų spalvų taisyklė:</strong> Kad neperkrautumėte įvaizdžio, derinkite ne daugiau kaip 3 skirtingas spalvas.</p>
+<p>2. <strong>Aksesuarų galia:</strong> Net paprasčiausia apranga taps stilinga pridėjus tinkamą diržą ar akinius.</p>
+<p>3. <strong>Svarbiausia – Pasitikėjimas:</strong> Mada keičiasi, bet stilius yra tai, kaip tu jautiesi savo drabužiuose.</p>
+</section>
+</div>
 
 <div class="footer">
-<p>Nori sužinoti dar daugiau?</p>
-<a href="https://www.vogue.com" target="_blank">Apsilankyk VOGUE.com</a>
+<a href="https://www.vogue.com" target="_blank" class="vogue-link">Skaityti daugiau: VOGUE.com →</a>
+<p>© 2026 Mados Projektas | Sukurta informatikos pamokai</p>
 </div>
 
 </div>
+
+<script>
+function keistiPuslapi(event, puslapioId) {
+// 1. Paslepiame visus puslapius
+let puslapiai = document.getElementsByClassName('puslapis');
+for (let p of puslapiai) {
+p.classList.remove('active');
+}
+
+// 2. Nuimame aktyvumą nuo visų mygtukų
+let mygtukai = document.getElementsByClassName('nav-button');
+for (let m of mygtukai) {
+m.classList.remove('active');
+}
+
+// 3. Parodome pasirinktą puslapį ir pažymime mygtuką
+document.getElementById(puslapioId).classList.add('active');
+event.currentTarget.classList.add('active');
+
+// 4. Prisukame puslapį į viršų
+window.scrollTo(0, 0);
+}
+</script>
 
 </body>
 </html>
